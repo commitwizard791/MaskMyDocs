@@ -22,6 +22,10 @@ The demo runs on a remote server, so try it with the files in
 [`examples/sample_documents`](examples/sample_documents), not real documents.
 For real files, install MaskMyDocs locally so nothing leaves your machine.
 
+![A synthetic invoice before and after MaskMyDocs: email, mobile, address, Aadhaar, PAN, GSTIN, IFSC, UPI, account number, card and date of birth are permanently removed](https://raw.githubusercontent.com/commitwizard791/-MaskMyDocs/main/docs/images/before-after.png)
+
+<sub>All values in the sample are synthetic. See more in [Screenshots](#screenshots).</sub>
+
 ---
 
 ## Why MaskMyDocs
@@ -204,6 +208,23 @@ streamlit run src/maskmydocs/ui/streamlit_app.py
 Upload documents, review masked detections in an editable table, choose a
 redaction style, export and download the Privacy Passport. Files are staged in a
 temporary directory on the machine running Streamlit.
+
+### Screenshots
+
+**Scan & review:** every candidate is listed with a masked preview, confidence
+and the rule that found it. Untick anything you want to keep.
+
+![Scan and review tab listing 11 detections in the sample invoice with masked previews](https://raw.githubusercontent.com/commitwizard791/-MaskMyDocs/main/docs/images/scan-review.png)
+
+**Redact & verify:** the export is re-opened and checked, and a Privacy Passport
+is produced without any source values.
+
+![Redaction result with all six verification checks passed and Privacy Passport summary](https://raw.githubusercontent.com/commitwizard791/-MaskMyDocs/main/docs/images/redact-verify.png)
+
+**Risk Inspector:** a quick risk level, entity counts, metadata and hidden
+content for any document, without changing it.
+
+![Risk Inspector showing HIGH risk level and entity counts for the sample invoice](https://raw.githubusercontent.com/commitwizard791/-MaskMyDocs/main/docs/images/risk-inspector.png)
 
 ## Supported formats
 
