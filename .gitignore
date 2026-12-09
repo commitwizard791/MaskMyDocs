@@ -16,6 +16,7 @@ htmlcov/
 samples/
 maskmydocs_output/
 *.passport.json
+!examples/sample_documents/*.passport.json
 *.redacted.*
 triage.db
 

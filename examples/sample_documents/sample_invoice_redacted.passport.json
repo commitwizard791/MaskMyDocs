@@ -1,0 +1,67 @@
+{
+  "document": "sample_invoice_redacted.pdf",
+  "generated_at": "2026-11-18T07:06:00+00:00",
+  "tool": "MaskMyDocs",
+  "tool_version": "0.9.0",
+  "source_document": "sample_invoice.pdf",
+  "scan_status": "completed",
+  "entities_detected": 11,
+  "entities_redacted": 11,
+  "counts_by_type": {
+    "EMAIL": 1,
+    "IN_MOBILE": 1,
+    "ADDRESS": 1,
+    "AADHAAR": 1,
+    "PAN": 1,
+    "GSTIN": 1,
+    "IFSC": 1,
+    "UPI_ID": 1,
+    "IN_BANK_ACCOUNT": 1,
+    "CREDIT_CARD": 1,
+    "DATE_OF_BIRTH": 1
+  },
+  "metadata_inspected": true,
+  "metadata_sanitized": true,
+  "hidden_content_inspected": true,
+  "verification_status": "passed",
+  "manual_review_required": false,
+  "redaction_styles": [
+    "black_box"
+  ],
+  "warnings": [],
+  "checks": [
+    {
+      "name": "output_readable",
+      "status": "passed",
+      "detail": "The exported document could be re-opened and parsed."
+    },
+    {
+      "name": "residual_values",
+      "status": "passed",
+      "detail": "None of the redacted values were found in the output text."
+    },
+    {
+      "name": "metadata",
+      "status": "passed",
+      "detail": "No medium/high-risk metadata fields remain."
+    },
+    {
+      "name": "hidden_content",
+      "status": "passed",
+      "detail": "No hidden content found in the output."
+    },
+    {
+      "name": "page_structure",
+      "status": "passed",
+      "detail": "1 page(s) preserved."
+    },
+    {
+      "name": "text_layer",
+      "status": "passed",
+      "detail": "Output retains an extractable text layer."
+    }
+  ],
+  "privacy_score": 100,
+  "score_methodology": "score = round(100 * passed_checks / applicable_checks) across sanitization checks (metadata, hidden content, residual values, output integrity). It does not measure detection recall and is not a security guarantee.",
+  "disclaimer": "Automated detection and verification reduce but cannot eliminate the risk of remaining sensitive information. Review the document before sharing it."
+}
