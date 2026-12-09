@@ -1,0 +1,2 @@
+# Dependencies for Streamlit Community Cloud (installs MaskMyDocs with the UI and OCR extras)
+.[ui,ocr]
