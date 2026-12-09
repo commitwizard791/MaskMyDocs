@@ -4,6 +4,22 @@ All notable changes are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 semantic versioning with pre-1.0 caveats.
 
+## [Unreleased]
+
+### Added
+
+- OCR finds the Tesseract program automatically in its standard install
+  folders (e.g. `C:\Program Files\Tesseract-OCR` on Windows, Homebrew on
+  macOS), so it no longer has to be on `PATH`. Set `MASKMYDOCS_TESSERACT` to
+  the executable's full path for unusual locations.
+- `maskmydocs --version` option.
+
+### Changed
+
+- OCR error messages and the UI warning explain how to install Tesseract.
+- The Streamlit UI shows a warning and disables folder batch processing when it
+  runs as a hosted demo (e.g. Streamlit Community Cloud).
+
 ## [0.9.0] — 2026-11-18
 
 First beta of the complete document privacy toolkit. Everything listed is

@@ -312,7 +312,11 @@ def main() -> None:
         ocr = st.checkbox("Enable OCR for scans", value=False)
         engines = available_engines()
         if ocr and "tesseract" not in engines:
-            st.warning("No OCR backend found. Install pytesseract + Tesseract.")
+            st.warning(
+                "No OCR backend found. Install pytesseract and Tesseract: "
+                '`pip install "maskmydocs[ocr]"`, then on Windows '
+                "`winget install --id UB-Mannheim.TesseractOCR -e` and restart the app."
+            )
         entities = st.multiselect(
             "Entities to detect",
             _ENTITY_OPTIONS,

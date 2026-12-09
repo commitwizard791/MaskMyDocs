@@ -3,8 +3,12 @@
 from __future__ import annotations
 
 import io
+import os
 import shutil
+import sys
+from collections.abc import Mapping
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Any
 
 from PIL import Image, ImageFilter, ImageOps
@@ -39,11 +43,89 @@ class OcrResult:
     warnings: list[str] = field(default_factory=list)
 
 
+TESSERACT_ENV_VAR = "MASKMYDOCS_TESSERACT"
+
+TESSERACT_INSTALL_HINT = (
+    'Install the Python part with: pip install "maskmydocs[ocr]". '
+    "Install the Tesseract program from https://github.com/tesseract-ocr/tesseract "
+    "(Windows: winget install --id UB-Mannheim.TesseractOCR -e). "
+    f"If it is installed in an unusual folder, set {TESSERACT_ENV_VAR} to the full path "
+    "of the tesseract executable."
+)
+
+
+def tesseract_candidate_paths(
+    platform: str | None = None, env: Mapping[str, str] | None = None
+) -> list[Path]:
+    """Standard install locations of the tesseract executable for a platform."""
+    platform = platform or sys.platform
+    env = os.environ if env is None else env
+    if platform.startswith("win"):
+        roots = [
+            env.get("ProgramFiles"),
+            env.get("ProgramW6432"),
+            env.get("ProgramFiles(x86)"),
+            r"C:\Program Files",
+            r"C:\Program Files (x86)",
+        ]
+        local = env.get("LOCALAPPDATA")
+        if local:
+            roots.append(str(Path(local) / "Programs"))
+        paths = [Path(root) / "Tesseract-OCR" / "tesseract.exe" for root in roots if root]
+        profile = env.get("USERPROFILE")
+        if profile:  # Scoop
+            paths.append(Path(profile) / "scoop" / "shims" / "tesseract.exe")
+    elif platform == "darwin":
+        paths = [
+            Path("/opt/homebrew/bin/tesseract"),
+            Path("/usr/local/bin/tesseract"),
+            Path("/opt/local/bin/tesseract"),
+        ]
+    else:
+        paths = [Path("/usr/bin/tesseract"), Path("/usr/local/bin/tesseract")]
+
+    unique: list[Path] = []
+    for path in paths:
+        if path not in unique:
+            unique.append(path)
+    return unique
+
+
+def find_tesseract() -> str | None:
+    """Locate the tesseract executable.
+
+    Checks, in order: the ``MASKMYDOCS_TESSERACT`` environment variable, ``PATH``,
+    then the standard install folders (e.g. ``C:\\Program Files\\Tesseract-OCR`` on
+    Windows, Homebrew on macOS).
+    """
+    override = os.environ.get(TESSERACT_ENV_VAR, "").strip().strip('"')
+    if override and Path(override).is_file():
+        return override
+    on_path = shutil.which("tesseract")
+    if on_path:
+        return on_path
+    for candidate in tesseract_candidate_paths():
+        if candidate.is_file():
+            return str(candidate)
+    return None
+
+
+def _configure_pytesseract(pytesseract: Any) -> None:
+    """Point pytesseract at the tesseract executable when it is not on PATH."""
+    current = getattr(pytesseract.pytesseract, "tesseract_cmd", "tesseract")
+    if current not in ("tesseract", "tesseract.exe") and Path(current).is_file():
+        return  # explicitly configured by the caller
+    found = find_tesseract()
+    if found:
+        pytesseract.pytesseract.tesseract_cmd = found
+
+
 def tesseract_available() -> bool:
     """True when pytesseract and a tesseract binary are both usable."""
     try:
         import pytesseract
 
+        _configure_pytesseract(pytesseract)
         pytesseract.get_tesseract_version()
         return True
     except Exception:
@@ -65,8 +147,9 @@ class OcrEngine:
 
     def run(self, image: Image.Image, language: str = "eng") -> OcrResult:  # pragma: no cover
         raise OcrUnavailableError(
-            "No OCR backend is available. Install pytesseract and the tesseract binary "
-            '(pip install "maskmydocs[ocr]"). Documents with selectable text do not need OCR.'
+            "No OCR backend is available. "
+            + TESSERACT_INSTALL_HINT
+            + " Documents with selectable text do not need OCR."
         )
 
 
@@ -79,7 +162,8 @@ class TesseractEngine(OcrEngine):
     def run(self, image: Image.Image, language: str = "eng") -> OcrResult:
         if not self.available():
             raise OcrUnavailableError(
-                "pytesseract/Tesseract is not installed; OCR is unavailable."
+                "pytesseract/Tesseract is not installed; OCR is unavailable. "
+                + TESSERACT_INSTALL_HINT
             )
         import pytesseract
         from pytesseract import Output
@@ -214,10 +298,11 @@ def tesseract_languages() -> list[str]:
     try:
         import pytesseract
 
+        _configure_pytesseract(pytesseract)
         return list(pytesseract.get_languages(config=""))
     except Exception:
         return []
 
 
 def binary_present() -> bool:
-    return shutil.which("tesseract") is not None
+    return find_tesseract() is not None
