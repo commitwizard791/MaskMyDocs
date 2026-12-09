@@ -13,6 +13,15 @@ from maskmydocs.cli.main import app
 runner = CliRunner()
 
 
+def test_cli_version_option_and_command():
+    from maskmydocs import __version__
+
+    for args in (["--version"], ["version"]):
+        result = runner.invoke(app, args)
+        assert result.exit_code == 0, result.stdout + result.stderr
+        assert f"MaskMyDocs {__version__}" in result.stdout
+
+
 def test_cli_scan_json(sample_pdf, pii):
     result = runner.invoke(app, ["scan", str(sample_pdf), "--json"])
     assert result.exit_code == 0, result.stdout + result.stderr
