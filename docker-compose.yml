@@ -1,0 +1,38 @@
+services:
+  api:
+    build: .
+    image: maskmydocs:local
+    command: ["uvicorn", "maskmydocs.api.app:app", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      MASKMYDOCS_OCR: "true"
+      MASKMYDOCS_OCR_LANGUAGES: "eng"
+      # Set MASKMYDOCS_API_KEY to require the X-API-Key header.
+      MASKMYDOCS_API_KEY: ""
+    volumes:
+      - maskmydocs-tmp:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+
+  ui:
+    build: .
+    image: maskmydocs:local
+    command:
+      [
+        "streamlit",
+        "run",
+        "src/maskmydocs/ui/streamlit_app.py",
+        "--server.address=0.0.0.0",
+        "--server.port=8501",
+      ]
+    ports:
+      - "127.0.0.1:8501:8501"
+    environment:
+      MASKMYDOCS_OCR: "true"
+    volumes:
+      - maskmydocs-tmp:/data
+
+volumes:
+  maskmydocs-tmp:

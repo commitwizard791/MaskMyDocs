@@ -1,0 +1,599 @@
+# Synthetic notes, block 1
+# Synthetic notes, block 2
+# Synthetic notes, block 3
+# Synthetic notes, block 4
+# Synthetic notes, block 5
+# Synthetic notes, block 6
+# Synthetic notes, block 7
+# Synthetic notes, block 8
+# Synthetic notes, block 9
+# Synthetic notes, block 10
+# Synthetic notes, block 11
+# Synthetic notes, block 12
+# Synthetic notes, block 13
+# Synthetic notes, block 14
+# Synthetic notes, block 15
+# Synthetic notes, block 16
+# Synthetic notes, block 17
+# Synthetic notes, block 18
+# Synthetic notes, block 19
+# Synthetic notes, block 20
+# Synthetic notes, block 21
+# Synthetic notes, block 22
+# Synthetic notes, block 23
+# Synthetic notes, block 24
+# Synthetic notes, block 25
+# Synthetic notes, block 26
+# Synthetic notes, block 27
+# Synthetic notes, block 28
+# Synthetic notes, block 29
+# Synthetic notes, block 30
+# Synthetic notes, block 31
+# Synthetic notes, block 32
+# Synthetic notes, block 33
+# Synthetic notes, block 34
+# Synthetic notes, block 35
+# Synthetic notes, block 36
+# Synthetic notes, block 37
+# Synthetic notes, block 38
+# Synthetic notes, block 39
+# Synthetic notes, block 40
+MaskMyDocs synthetic invoice - all values are fake
+Customer: Rahul Sharma
+Email: rahul.sharma@example.com   Mobile: +91 98765 43210
+Address: 42 MG Road, Pune 411001
+Aadhaar: 2345 6789 0124
+PAN: ABCPD1234E
+GSTIN: 27AAPFU0939F1ZV
+IFSC: HDFC0001234   UPI: rahul@okhdfcbank
+Account No: 123456789012
+Card: 45395787636217   Date of birth: 12/04/1990
+Line item 1 - consulting services ......... 12000.00
+Line item 2 - document review ............  4500.00
+Total .................................... 16500.00
+
+MaskMyDocs synthetic invoice - all values are fake
+Customer: Rahul Sharma
+Email: rahul.sharma@example.com   Mobile: +91 98765 43210
+Address: 42 MG Road, Pune 411001
+Aadhaar: 2345 6789 0124
+PAN: ABCPD1234E
+GSTIN: 27AAPFU0939F1ZV
+IFSC: HDFC0001234   UPI: rahul@okhdfcbank
+Account No: 123456789012
+Card: 45395787636217   Date of birth: 12/04/1990
+Line item 1 - consulting services ......... 12000.00
+Line item 2 - document review ............  4500.00
+Total .................................... 16500.00
+
+MaskMyDocs synthetic invoice - all values are fake
+Customer: Rahul Sharma
+Email: rahul.sharma@example.com   Mobile: +91 98765 43210
+Address: 42 MG Road, Pune 411001
+Aadhaar: 2345 6789 0124
+PAN: ABCPD1234E
+GSTIN: 27AAPFU0939F1ZV
+IFSC: HDFC0001234   UPI: rahul@okhdfcbank
+Account No: 123456789012
+Card: 45395787636217   Date of birth: 12/04/1990
+Line item 1 - consulting services ......... 12000.00
+Line item 2 - document review ............  4500.00
+Total .................................... 16500.00
+
+MaskMyDocs synthetic invoice - all values are fake
+Customer: Rahul Sharma
+Email: rahul.sharma@example.com   Mobile: +91 98765 43210
+Address: 42 MG Road, Pune 411001
+Aadhaar: 2345 6789 0124
+PAN: ABCPD1234E
+GSTIN: 27AAPFU0939F1ZV
+IFSC: HDFC0001234   UPI: rahul@okhdfcbank
+Account No: 123456789012
+Card: 45395787636217   Date of birth: 12/04/1990
+Line item 1 - consulting services ......... 12000.00
+Line item 2 - document review ............  4500.00
+Total .................................... 16500.00
+
+MaskMyDocs synthetic invoice - all values are fake
+Customer: Rahul Sharma
+Email: rahul.sharma@example.com   Mobile: +91 98765 43210
+Address: 42 MG Road, Pune 411001
+Aadhaar: 2345 6789 0124
+PAN: ABCPD1234E
+GSTIN: 27AAPFU0939F1ZV
+IFSC: HDFC0001234   UPI: rahul@okhdfcbank
+Account No: 123456789012
+Card: 45395787636217   Date of birth: 12/04/1990
+Line item 1 - consulting services ......... 12000.00
+Line item 2 - document review ............  4500.00
+Total .................................... 16500.00
+
+MaskMyDocs synthetic invoice - all values are fake
+Customer: Rahul Sharma
+Email: rahul.sharma@example.com   Mobile: +91 98765 43210
+Address: 42 MG Road, Pune 411001
+Aadhaar: 2345 6789 0124
+PAN: ABCPD1234E
+GSTIN: 27AAPFU0939F1ZV
+IFSC: HDFC0001234   UPI: rahul@okhdfcbank
+Account No: 123456789012
+Card: 45395787636217   Date of birth: 12/04/1990
+Line item 1 - consulting services ......... 12000.00
+Line item 2 - document review ............  4500.00
+Total .................................... 16500.00
+
+MaskMyDocs synthetic invoice - all values are fake
+Customer: Rahul Sharma
+Email: rahul.sharma@example.com   Mobile: +91 98765 43210
+Address: 42 MG Road, Pune 411001
+Aadhaar: 2345 6789 0124
+PAN: ABCPD1234E
+GSTIN: 27AAPFU0939F1ZV
+IFSC: HDFC0001234   UPI: rahul@okhdfcbank
+Account No: 123456789012
+Card: 45395787636217   Date of birth: 12/04/1990
+Line item 1 - consulting services ......... 12000.00
+Line item 2 - document review ............  4500.00
+Total .................................... 16500.00
+
+MaskMyDocs synthetic invoice - all values are fake
+Customer: Rahul Sharma
+Email: rahul.sharma@example.com   Mobile: +91 98765 43210
+Address: 42 MG Road, Pune 411001
+Aadhaar: 2345 6789 0124
+PAN: ABCPD1234E
+GSTIN: 27AAPFU0939F1ZV
+IFSC: HDFC0001234   UPI: rahul@okhdfcbank
+Account No: 123456789012
+Card: 45395787636217   Date of birth: 12/04/1990
+Line item 1 - consulting services ......... 12000.00
+Line item 2 - document review ............  4500.00
+Total .................................... 16500.00
+
+MaskMyDocs synthetic invoice - all values are fake
+Customer: Rahul Sharma
+Email: rahul.sharma@example.com   Mobile: +91 98765 43210
+Address: 42 MG Road, Pune 411001
+Aadhaar: 2345 6789 0124
+PAN: ABCPD1234E
+GSTIN: 27AAPFU0939F1ZV
+IFSC: HDFC0001234   UPI: rahul@okhdfcbank
+Account No: 123456789012
+Card: 45395787636217   Date of birth: 12/04/1990
+Line item 1 - consulting services ......... 12000.00
+Line item 2 - document review ............  4500.00
+Total .................................... 16500.00
+
+MaskMyDocs synthetic invoice - all values are fake
+Customer: Rahul Sharma
+Email: rahul.sharma@example.com   Mobile: +91 98765 43210
+Address: 42 MG Road, Pune 411001
+Aadhaar: 2345 6789 0124
+PAN: ABCPD1234E
+GSTIN: 27AAPFU0939F1ZV
+IFSC: HDFC0001234   UPI: rahul@okhdfcbank
+Account No: 123456789012
+Card: 45395787636217   Date of birth: 12/04/1990
+Line item 1 - consulting services ......... 12000.00
+Line item 2 - document review ............  4500.00
+Total .................................... 16500.00
+
+MaskMyDocs synthetic invoice - all values are fake
+Customer: Rahul Sharma
+Email: rahul.sharma@example.com   Mobile: +91 98765 43210
+Address: 42 MG Road, Pune 411001
+Aadhaar: 2345 6789 0124
+PAN: ABCPD1234E
+GSTIN: 27AAPFU0939F1ZV
+IFSC: HDFC0001234   UPI: rahul@okhdfcbank
+Account No: 123456789012
+Card: 45395787636217   Date of birth: 12/04/1990
+Line item 1 - consulting services ......... 12000.00
+Line item 2 - document review ............  4500.00
+Total .................................... 16500.00
+
+MaskMyDocs synthetic invoice - all values are fake
+Customer: Rahul Sharma
+Email: rahul.sharma@example.com   Mobile: +91 98765 43210
+Address: 42 MG Road, Pune 411001
+Aadhaar: 2345 6789 0124
+PAN: ABCPD1234E
+GSTIN: 27AAPFU0939F1ZV
+IFSC: HDFC0001234   UPI: rahul@okhdfcbank
+Account No: 123456789012
+Card: 45395787636217   Date of birth: 12/04/1990
+Line item 1 - consulting services ......... 12000.00
+Line item 2 - document review ............  4500.00
+Total .................................... 16500.00
+
+MaskMyDocs synthetic invoice - all values are fake
+Customer: Rahul Sharma
+Email: rahul.sharma@example.com   Mobile: +91 98765 43210
+Address: 42 MG Road, Pune 411001
+Aadhaar: 2345 6789 0124
+PAN: ABCPD1234E
+GSTIN: 27AAPFU0939F1ZV
+IFSC: HDFC0001234   UPI: rahul@okhdfcbank
+Account No: 123456789012
+Card: 45395787636217   Date of birth: 12/04/1990
+Line item 1 - consulting services ......... 12000.00
+Line item 2 - document review ............  4500.00
+Total .................................... 16500.00
+
+MaskMyDocs synthetic invoice - all values are fake
+Customer: Rahul Sharma
+Email: rahul.sharma@example.com   Mobile: +91 98765 43210
+Address: 42 MG Road, Pune 411001
+Aadhaar: 2345 6789 0124
+PAN: ABCPD1234E
+GSTIN: 27AAPFU0939F1ZV
+IFSC: HDFC0001234   UPI: rahul@okhdfcbank
+Account No: 123456789012
+Card: 45395787636217   Date of birth: 12/04/1990
+Line item 1 - consulting services ......... 12000.00
+Line item 2 - document review ............  4500.00
+Total .................................... 16500.00
+
+MaskMyDocs synthetic invoice - all values are fake
+Customer: Rahul Sharma
+Email: rahul.sharma@example.com   Mobile: +91 98765 43210
+Address: 42 MG Road, Pune 411001
+Aadhaar: 2345 6789 0124
+PAN: ABCPD1234E
+GSTIN: 27AAPFU0939F1ZV
+IFSC: HDFC0001234   UPI: rahul@okhdfcbank
+Account No: 123456789012
+Card: 45395787636217   Date of birth: 12/04/1990
+Line item 1 - consulting services ......... 12000.00
+Line item 2 - document review ............  4500.00
+Total .................................... 16500.00
+
+MaskMyDocs synthetic invoice - all values are fake
+Customer: Rahul Sharma
+Email: rahul.sharma@example.com   Mobile: +91 98765 43210
+Address: 42 MG Road, Pune 411001
+Aadhaar: 2345 6789 0124
+PAN: ABCPD1234E
+GSTIN: 27AAPFU0939F1ZV
+IFSC: HDFC0001234   UPI: rahul@okhdfcbank
+Account No: 123456789012
+Card: 45395787636217   Date of birth: 12/04/1990
+Line item 1 - consulting services ......... 12000.00
+Line item 2 - document review ............  4500.00
+Total .................................... 16500.00
+
+MaskMyDocs synthetic invoice - all values are fake
+Customer: Rahul Sharma
+Email: rahul.sharma@example.com   Mobile: +91 98765 43210
+Address: 42 MG Road, Pune 411001
+Aadhaar: 2345 6789 0124
+PAN: ABCPD1234E
+GSTIN: 27AAPFU0939F1ZV
+IFSC: HDFC0001234   UPI: rahul@okhdfcbank
+Account No: 123456789012
+Card: 45395787636217   Date of birth: 12/04/1990
+Line item 1 - consulting services ......... 12000.00
+Line item 2 - document review ............  4500.00
+Total .................................... 16500.00
+
+MaskMyDocs synthetic invoice - all values are fake
+Customer: Rahul Sharma
+Email: rahul.sharma@example.com   Mobile: +91 98765 43210
+Address: 42 MG Road, Pune 411001
+Aadhaar: 2345 6789 0124
+PAN: ABCPD1234E
+GSTIN: 27AAPFU0939F1ZV
+IFSC: HDFC0001234   UPI: rahul@okhdfcbank
+Account No: 123456789012
+Card: 45395787636217   Date of birth: 12/04/1990
+Line item 1 - consulting services ......... 12000.00
+Line item 2 - document review ............  4500.00
+Total .................................... 16500.00
+
+MaskMyDocs synthetic invoice - all values are fake
+Customer: Rahul Sharma
+Email: rahul.sharma@example.com   Mobile: +91 98765 43210
+Address: 42 MG Road, Pune 411001
+Aadhaar: 2345 6789 0124
+PAN: ABCPD1234E
+GSTIN: 27AAPFU0939F1ZV
+IFSC: HDFC0001234   UPI: rahul@okhdfcbank
+Account No: 123456789012
+Card: 45395787636217   Date of birth: 12/04/1990
+Line item 1 - consulting services ......... 12000.00
+Line item 2 - document review ............  4500.00
+Total .................................... 16500.00
+
+MaskMyDocs synthetic invoice - all values are fake
+Customer: Rahul Sharma
+Email: rahul.sharma@example.com   Mobile: +91 98765 43210
+Address: 42 MG Road, Pune 411001
+Aadhaar: 2345 6789 0124
+PAN: ABCPD1234E
+GSTIN: 27AAPFU0939F1ZV
+IFSC: HDFC0001234   UPI: rahul@okhdfcbank
+Account No: 123456789012
+Card: 45395787636217   Date of birth: 12/04/1990
+Line item 1 - consulting services ......... 12000.00
+Line item 2 - document review ............  4500.00
+Total .................................... 16500.00
+
+MaskMyDocs synthetic invoice - all values are fake
+Customer: Rahul Sharma
+Email: rahul.sharma@example.com   Mobile: +91 98765 43210
+Address: 42 MG Road, Pune 411001
+Aadhaar: 2345 6789 0124
+PAN: ABCPD1234E
+GSTIN: 27AAPFU0939F1ZV
+IFSC: HDFC0001234   UPI: rahul@okhdfcbank
+Account No: 123456789012
+Card: 45395787636217   Date of birth: 12/04/1990
+Line item 1 - consulting services ......... 12000.00
+Line item 2 - document review ............  4500.00
+Total .................................... 16500.00
+
+MaskMyDocs synthetic invoice - all values are fake
+Customer: Rahul Sharma
+Email: rahul.sharma@example.com   Mobile: +91 98765 43210
+Address: 42 MG Road, Pune 411001
+Aadhaar: 2345 6789 0124
+PAN: ABCPD1234E
+GSTIN: 27AAPFU0939F1ZV
+IFSC: HDFC0001234   UPI: rahul@okhdfcbank
+Account No: 123456789012
+Card: 45395787636217   Date of birth: 12/04/1990
+Line item 1 - consulting services ......... 12000.00
+Line item 2 - document review ............  4500.00
+Total .................................... 16500.00
+
+MaskMyDocs synthetic invoice - all values are fake
+Customer: Rahul Sharma
+Email: rahul.sharma@example.com   Mobile: +91 98765 43210
+Address: 42 MG Road, Pune 411001
+Aadhaar: 2345 6789 0124
+PAN: ABCPD1234E
+GSTIN: 27AAPFU0939F1ZV
+IFSC: HDFC0001234   UPI: rahul@okhdfcbank
+Account No: 123456789012
+Card: 45395787636217   Date of birth: 12/04/1990
+Line item 1 - consulting services ......... 12000.00
+Line item 2 - document review ............  4500.00
+Total .................................... 16500.00
+
+MaskMyDocs synthetic invoice - all values are fake
+Customer: Rahul Sharma
+Email: rahul.sharma@example.com   Mobile: +91 98765 43210
+Address: 42 MG Road, Pune 411001
+Aadhaar: 2345 6789 0124
+PAN: ABCPD1234E
+GSTIN: 27AAPFU0939F1ZV
+IFSC: HDFC0001234   UPI: rahul@okhdfcbank
+Account No: 123456789012
+Card: 45395787636217   Date of birth: 12/04/1990
+Line item 1 - consulting services ......... 12000.00
+Line item 2 - document review ............  4500.00
+Total .................................... 16500.00
+
+MaskMyDocs synthetic invoice - all values are fake
+Customer: Rahul Sharma
+Email: rahul.sharma@example.com   Mobile: +91 98765 43210
+Address: 42 MG Road, Pune 411001
+Aadhaar: 2345 6789 0124
+PAN: ABCPD1234E
+GSTIN: 27AAPFU0939F1ZV
+IFSC: HDFC0001234   UPI: rahul@okhdfcbank
+Account No: 123456789012
+Card: 45395787636217   Date of birth: 12/04/1990
+Line item 1 - consulting services ......... 12000.00
+Line item 2 - document review ............  4500.00
+Total .................................... 16500.00
+
+MaskMyDocs synthetic invoice - all values are fake
+Customer: Rahul Sharma
+Email: rahul.sharma@example.com   Mobile: +91 98765 43210
+Address: 42 MG Road, Pune 411001
+Aadhaar: 2345 6789 0124
+PAN: ABCPD1234E
+GSTIN: 27AAPFU0939F1ZV
+IFSC: HDFC0001234   UPI: rahul@okhdfcbank
+Account No: 123456789012
+Card: 45395787636217   Date of birth: 12/04/1990
+Line item 1 - consulting services ......... 12000.00
+Line item 2 - document review ............  4500.00
+Total .................................... 16500.00
+
+MaskMyDocs synthetic invoice - all values are fake
+Customer: Rahul Sharma
+Email: rahul.sharma@example.com   Mobile: +91 98765 43210
+Address: 42 MG Road, Pune 411001
+Aadhaar: 2345 6789 0124
+PAN: ABCPD1234E
+GSTIN: 27AAPFU0939F1ZV
+IFSC: HDFC0001234   UPI: rahul@okhdfcbank
+Account No: 123456789012
+Card: 45395787636217   Date of birth: 12/04/1990
+Line item 1 - consulting services ......... 12000.00
+Line item 2 - document review ............  4500.00
+Total .................................... 16500.00
+
+MaskMyDocs synthetic invoice - all values are fake
+Customer: Rahul Sharma
+Email: rahul.sharma@example.com   Mobile: +91 98765 43210
+Address: 42 MG Road, Pune 411001
+Aadhaar: 2345 6789 0124
+PAN: ABCPD1234E
+GSTIN: 27AAPFU0939F1ZV
+IFSC: HDFC0001234   UPI: rahul@okhdfcbank
+Account No: 123456789012
+Card: 45395787636217   Date of birth: 12/04/1990
+Line item 1 - consulting services ......... 12000.00
+Line item 2 - document review ............  4500.00
+Total .................................... 16500.00
+
+MaskMyDocs synthetic invoice - all values are fake
+Customer: Rahul Sharma
+Email: rahul.sharma@example.com   Mobile: +91 98765 43210
+Address: 42 MG Road, Pune 411001
+Aadhaar: 2345 6789 0124
+PAN: ABCPD1234E
+GSTIN: 27AAPFU0939F1ZV
+IFSC: HDFC0001234   UPI: rahul@okhdfcbank
+Account No: 123456789012
+Card: 45395787636217   Date of birth: 12/04/1990
+Line item 1 - consulting services ......... 12000.00
+Line item 2 - document review ............  4500.00
+Total .................................... 16500.00
+
+MaskMyDocs synthetic invoice - all values are fake
+Customer: Rahul Sharma
+Email: rahul.sharma@example.com   Mobile: +91 98765 43210
+Address: 42 MG Road, Pune 411001
+Aadhaar: 2345 6789 0124
+PAN: ABCPD1234E
+GSTIN: 27AAPFU0939F1ZV
+IFSC: HDFC0001234   UPI: rahul@okhdfcbank
+Account No: 123456789012
+Card: 45395787636217   Date of birth: 12/04/1990
+Line item 1 - consulting services ......... 12000.00
+Line item 2 - document review ............  4500.00
+Total .................................... 16500.00
+
+MaskMyDocs synthetic invoice - all values are fake
+Customer: Rahul Sharma
+Email: rahul.sharma@example.com   Mobile: +91 98765 43210
+Address: 42 MG Road, Pune 411001
+Aadhaar: 2345 6789 0124
+PAN: ABCPD1234E
+GSTIN: 27AAPFU0939F1ZV
+IFSC: HDFC0001234   UPI: rahul@okhdfcbank
+Account No: 123456789012
+Card: 45395787636217   Date of birth: 12/04/1990
+Line item 1 - consulting services ......... 12000.00
+Line item 2 - document review ............  4500.00
+Total .................................... 16500.00
+
+MaskMyDocs synthetic invoice - all values are fake
+Customer: Rahul Sharma
+Email: rahul.sharma@example.com   Mobile: +91 98765 43210
+Address: 42 MG Road, Pune 411001
+Aadhaar: 2345 6789 0124
+PAN: ABCPD1234E
+GSTIN: 27AAPFU0939F1ZV
+IFSC: HDFC0001234   UPI: rahul@okhdfcbank
+Account No: 123456789012
+Card: 45395787636217   Date of birth: 12/04/1990
+Line item 1 - consulting services ......... 12000.00
+Line item 2 - document review ............  4500.00
+Total .................................... 16500.00
+
+MaskMyDocs synthetic invoice - all values are fake
+Customer: Rahul Sharma
+Email: rahul.sharma@example.com   Mobile: +91 98765 43210
+Address: 42 MG Road, Pune 411001
+Aadhaar: 2345 6789 0124
+PAN: ABCPD1234E
+GSTIN: 27AAPFU0939F1ZV
+IFSC: HDFC0001234   UPI: rahul@okhdfcbank
+Account No: 123456789012
+Card: 45395787636217   Date of birth: 12/04/1990
+Line item 1 - consulting services ......... 12000.00
+Line item 2 - document review ............  4500.00
+Total .................................... 16500.00
+
+MaskMyDocs synthetic invoice - all values are fake
+Customer: Rahul Sharma
+Email: rahul.sharma@example.com   Mobile: +91 98765 43210
+Address: 42 MG Road, Pune 411001
+Aadhaar: 2345 6789 0124
+PAN: ABCPD1234E
+GSTIN: 27AAPFU0939F1ZV
+IFSC: HDFC0001234   UPI: rahul@okhdfcbank
+Account No: 123456789012
+Card: 45395787636217   Date of birth: 12/04/1990
+Line item 1 - consulting services ......... 12000.00
+Line item 2 - document review ............  4500.00
+Total .................................... 16500.00
+
+MaskMyDocs synthetic invoice - all values are fake
+Customer: Rahul Sharma
+Email: rahul.sharma@example.com   Mobile: +91 98765 43210
+Address: 42 MG Road, Pune 411001
+Aadhaar: 2345 6789 0124
+PAN: ABCPD1234E
+GSTIN: 27AAPFU0939F1ZV
+IFSC: HDFC0001234   UPI: rahul@okhdfcbank
+Account No: 123456789012
+Card: 45395787636217   Date of birth: 12/04/1990
+Line item 1 - consulting services ......... 12000.00
+Line item 2 - document review ............  4500.00
+Total .................................... 16500.00
+
+MaskMyDocs synthetic invoice - all values are fake
+Customer: Rahul Sharma
+Email: rahul.sharma@example.com   Mobile: +91 98765 43210
+Address: 42 MG Road, Pune 411001
+Aadhaar: 2345 6789 0124
+PAN: ABCPD1234E
+GSTIN: 27AAPFU0939F1ZV
+IFSC: HDFC0001234   UPI: rahul@okhdfcbank
+Account No: 123456789012
+Card: 45395787636217   Date of birth: 12/04/1990
+Line item 1 - consulting services ......... 12000.00
+Line item 2 - document review ............  4500.00
+Total .................................... 16500.00
+
+MaskMyDocs synthetic invoice - all values are fake
+Customer: Rahul Sharma
+Email: rahul.sharma@example.com   Mobile: +91 98765 43210
+Address: 42 MG Road, Pune 411001
+Aadhaar: 2345 6789 0124
+PAN: ABCPD1234E
+GSTIN: 27AAPFU0939F1ZV
+IFSC: HDFC0001234   UPI: rahul@okhdfcbank
+Account No: 123456789012
+Card: 45395787636217   Date of birth: 12/04/1990
+Line item 1 - consulting services ......... 12000.00
+Line item 2 - document review ............  4500.00
+Total .................................... 16500.00
+
+MaskMyDocs synthetic invoice - all values are fake
+Customer: Rahul Sharma
+Email: rahul.sharma@example.com   Mobile: +91 98765 43210
+Address: 42 MG Road, Pune 411001
+Aadhaar: 2345 6789 0124
+PAN: ABCPD1234E
+GSTIN: 27AAPFU0939F1ZV
+IFSC: HDFC0001234   UPI: rahul@okhdfcbank
+Account No: 123456789012
+Card: 45395787636217   Date of birth: 12/04/1990
+Line item 1 - consulting services ......... 12000.00
+Line item 2 - document review ............  4500.00
+Total .................................... 16500.00
+
+MaskMyDocs synthetic invoice - all values are fake
+Customer: Rahul Sharma
+Email: rahul.sharma@example.com   Mobile: +91 98765 43210
+Address: 42 MG Road, Pune 411001
+Aadhaar: 2345 6789 0124
+PAN: ABCPD1234E
+GSTIN: 27AAPFU0939F1ZV
+IFSC: HDFC0001234   UPI: rahul@okhdfcbank
+Account No: 123456789012
+Card: 45395787636217   Date of birth: 12/04/1990
+Line item 1 - consulting services ......... 12000.00
+Line item 2 - document review ............  4500.00
+Total .................................... 16500.00
+
+MaskMyDocs synthetic invoice - all values are fake
+Customer: Rahul Sharma
+Email: rahul.sharma@example.com   Mobile: +91 98765 43210
+Address: 42 MG Road, Pune 411001
+Aadhaar: 2345 6789 0124
+PAN: ABCPD1234E
+GSTIN: 27AAPFU0939F1ZV
+IFSC: HDFC0001234   UPI: rahul@okhdfcbank
+Account No: 123456789012
+Card: 45395787636217   Date of birth: 12/04/1990
+Line item 1 - consulting services ......... 12000.00
+Line item 2 - document review ............  4500.00
+Total .................................... 16500.00

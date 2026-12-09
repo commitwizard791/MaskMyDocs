@@ -1,0 +1,1 @@
+"""MaskMyDocs test suite."""

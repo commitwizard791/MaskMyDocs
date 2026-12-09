@@ -1,0 +1,54 @@
+name: Privacy Guard
+
+# Scans documents that are about to be published (release artifacts, sample
+# folders, documentation attachments) and fails when sensitive content is found.
+# Reports contain counts and risk levels only — never the detected values.
+
+on:
+  pull_request:
+    paths:
+      - "docs/**/*.pdf"
+      - "examples/**"
+      - "samples/**"
+  workflow_dispatch:
+    inputs:
+      paths:
+        description: "Files or directories to scan"
+        required: false
+        default: "examples/sample_documents"
+      fail-on:
+        description: "low | medium | high | none"
+        required: false
+        default: "high"
+
+permissions:
+  contents: read
+
+jobs:
+  guard:
+    name: Scan documents for sensitive content
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # --- Option A: the local action (works in this repository) ---------------
+      - name: Privacy Guard
+        id: guard
+        uses: ./
+        with:
+          paths: ${{ inputs.paths || 'examples/sample_documents' }}
+          fail-on: ${{ inputs.fail-on || 'high' }}
+          entities: "contact,identity,financial,india"
+          report-dir: maskmydocs-reports
+
+      - name: Summary
+        if: always()
+        run: |
+          echo "Documents above threshold: ${{ steps.guard.outputs.findings }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Reports: ${{ steps.guard.outputs.report-dir }}" >> "$GITHUB_STEP_SUMMARY"
+
+      # --- Option B: plain CLI steps, no action needed -------------------------
+      # - uses: actions/setup-python@v5
+      #   with: { python-version: "3.12" }
+      # - run: pip install maskmydocs
+      # - run: maskmydocs inspect docs/handbook.pdf --fail-on high --json -o report.json

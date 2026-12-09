@@ -1,0 +1,93 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "maskmydocs"
+version = "0.9.0"
+description = "Offline-first PII detection, document sanitization and privacy verification toolkit"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "MaskMyDocs contributors" }]
+keywords = [
+  "privacy",
+  "pii-detection",
+  "pdf-redaction",
+  "document-security",
+  "ocr",
+  "presidio",
+  "data-protection",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Security",
+  "Topic :: Text Processing",
+]
+dependencies = [
+  "pymupdf>=1.24",
+  "pillow>=10.0",
+  "pydantic>=2.6",
+  "typer>=0.12",
+  "python-docx>=1.1",
+  "openpyxl>=3.1",
+  "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+api = ["fastapi>=0.110", "uvicorn>=0.29", "python-multipart>=0.0.9"]
+ui = ["streamlit>=1.33"]
+ocr = ["pytesseract>=0.3.10"]
+ner = ["spacy>=3.7"]
+presidio = ["presidio-analyzer>=2.2"]
+vault = ["cryptography>=42"]
+dev = ["pytest>=8", "httpx>=0.27", "ruff>=0.4"]
+all = [
+  "fastapi>=0.110",
+  "uvicorn>=0.29",
+  "python-multipart>=0.0.9",
+  "streamlit>=1.33",
+  "pytesseract>=0.3.10",
+  "pytest>=8",
+  "httpx>=0.27",
+  "ruff>=0.4",
+  "cryptography>=42",
+]
+
+[project.scripts]
+maskmydocs = "maskmydocs.cli.main:app"
+
+[project.urls]
+Homepage = "https://github.com/maskmydocs/maskmydocs"
+Documentation = "https://github.com/maskmydocs/maskmydocs/tree/main/docs"
+Issues = "https://github.com/maskmydocs/maskmydocs/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+maskmydocs = ["data/*.yaml", "data/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["E501", "B008", "SIM105"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]

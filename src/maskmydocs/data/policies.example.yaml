@@ -1,0 +1,40 @@
+# Example Smart Privacy Policy.
+#
+# Load with:
+#   maskmydocs redact doc.pdf --policy path/to/policy.yaml
+#
+# default_action applies to any entity without an explicit rule.
+# Actions: redact | preserve | review | pseudonymize | mask
+
+name: research_dataset_sharing
+description: >
+  Share research documents with reviewers while keeping participant identity,
+  contact details and government identifiers out of the file.
+applies_to:
+  - research_document
+default_action: redact
+rules:
+  - entity_type: PERSON
+    action: pseudonymize
+  - entity_type: EMAIL
+    action: redact
+    style: black_box
+  - entity_type: PHONE
+    action: redact
+  - entity_type: IN_MOBILE
+    action: redact
+  - entity_type: ADDRESS
+    action: redact
+  - entity_type: AADHAAR
+    action: redact
+  - entity_type: PAN
+    action: redact
+  - entity_type: DATE_OF_BIRTH
+    action: mask
+  - entity_type: ORGANIZATION
+    action: preserve
+  - entity_type: URL
+    action: preserve
+review_entities:
+  - USERNAME
+  - OTP

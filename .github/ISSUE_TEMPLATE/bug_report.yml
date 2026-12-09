@@ -1,0 +1,87 @@
+name: Bug report
+description: Something is broken — crash, wrong output, failed redaction or verification.
+title: "[bug] "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not attach real documents or real personal data.** Use synthetic
+        values (for example `rahul.sharma@example.com`, `ABCPD1234E`) or the
+        generator in `scripts/generate_sample_documents.py`.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: The observed behaviour, including the exact command or API call.
+      placeholder: |
+        maskmydocs redact sample.pdf -o out.pdf
+        Expected verification "passed", got "failed" with residual_values ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Detection (missed or false positive)
+        - PDF processing
+        - Image processing
+        - DOCX / XLSX / CSV / TXT
+        - Verification
+        - Metadata / hidden content
+        - CLI
+        - REST API
+        - Streamlit UI
+        - Policies
+        - Plugins / custom rules
+        - Packaging / install
+        - Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal reproduction
+      description: Synthetic file, command and output. Redact anything sensitive first.
+      render: shell
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: MaskMyDocs version
+      description: Output of `maskmydocs version`.
+      placeholder: "MaskMyDocs 0.9.0 (Python 3.12.4)"
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: OS and Python
+      placeholder: "Windows 11, Python 3.13.12"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant output
+      description: Warnings or JSON reports, with values masked.
+      render: shell
+    validations:
+      required: false
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: I removed real personal data from this report.
+          required: true
+        - label: I searched existing issues for the same problem.
+          required: true

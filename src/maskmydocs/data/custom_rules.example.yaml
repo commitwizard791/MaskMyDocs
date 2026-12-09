@@ -1,0 +1,55 @@
+# MaskMyDocs custom detection rules.
+#
+# Load with:
+#   maskmydocs scan document.pdf --rules examples/custom_rules.yaml
+#
+# Fields:
+#   name              Unique rule name (shown in detection explainability).
+#   entity            Entity to report. Use a built-in EntityType name or your own
+#                     label (reported as CUSTOM with that label).
+#   pattern           Python regular expression (search, not full match).
+#   validator         none | luhn | verhoeff | aadhaar | pan | ifsc | gstin |
+#                     upi | pincode | mobile | credit_card | regex:<pattern>
+#   flags             Regex flags: i, m, s.
+#   confidence        high | medium | low | review
+#   review_required   true when a human should confirm each hit.
+#   label             Display label used by the "label" redaction style.
+
+rules:
+  - name: employee_id
+    entity: EMPLOYEE_ID
+    description: Internal employee identifier such as EMP-004281
+    pattern: '\bEMP-\d{6}\b'
+    confidence: high
+    review_required: false
+    label: Employee ID
+
+  - name: customer_number
+    entity: CUSTOMER_NUMBER
+    description: Legacy CRM customer number prefixed with C-
+    pattern: '\bC-\d{8}\b'
+    confidence: medium
+    review_required: true
+    label: Customer Number
+
+  - name: internal_project_code
+    entity: PROJECT_CODE
+    description: Confidential project codes like PRJ-IN-2026-014
+    pattern: '\bPRJ-[A-Z]{2}-\d{4}-\d{3}\b'
+    confidence: high
+
+  - name: api_key_like
+    entity: SECRET
+    description: 32-hex secrets that should never be shared
+    pattern: '\b[0-9a-f]{32}\b'
+    flags: i
+    confidence: medium
+    review_required: true
+    label: Secret
+
+  - name: badge_qr_value
+    entity: BADGE
+    description: Example of a checksum-validated numeric badge (Luhn)
+    pattern: '\b(?:\d[ -]?){13,19}\b'
+    validator: luhn
+    confidence: high

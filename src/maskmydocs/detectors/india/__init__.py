@@ -1,0 +1,47 @@
+"""Indian identifier detection pack (validators + recognizers)."""
+
+from maskmydocs.detectors.india.recognizers import IndiaDetector
+from maskmydocs.detectors.india.validators import (
+    aadhaar_format_valid,
+    bank_account_candidate,
+    gstin_checksum,
+    iban_validate,
+    luhn_validate,
+    pan_entity_kind,
+    validate_aadhaar,
+    validate_driving_licence,
+    validate_gstin,
+    validate_ifsc,
+    validate_indian_mobile,
+    validate_indian_passport,
+    validate_pan,
+    validate_pincode,
+    validate_upi_id,
+    validate_vehicle_registration,
+    validate_voter_id,
+    verhoeff_checksum,
+    verhoeff_validate,
+)
+
+__all__ = [
+    "IndiaDetector",
+    "aadhaar_format_valid",
+    "bank_account_candidate",
+    "gstin_checksum",
+    "iban_validate",
+    "luhn_validate",
+    "pan_entity_kind",
+    "validate_aadhaar",
+    "validate_driving_licence",
+    "validate_gstin",
+    "validate_ifsc",
+    "validate_indian_mobile",
+    "validate_indian_passport",
+    "validate_pan",
+    "validate_pincode",
+    "validate_upi_id",
+    "validate_vehicle_registration",
+    "validate_voter_id",
+    "verhoeff_checksum",
+    "verhoeff_validate",
+]

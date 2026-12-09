@@ -1,0 +1,65 @@
+name: Feature request
+description: Propose a detector, format, policy, integration or workflow improvement.
+title: "[feature] "
+labels: ["enhancement", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        MaskMyDocs is deliberately conservative about claims and scope. Requests
+        that add a new *detection* capability should say how false positives are
+        controlled, and requests that add a *format* should say how redaction will
+        be verified.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you unable to do today?
+      placeholder: I share scanned Indian bank statements and need ...
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Interface sketch, entity names, policy shape, or CLI flags.
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - New detector or entity type
+        - New document format
+        - Regional PII pack
+        - Policy or workflow
+        - CLI / API / SDK ergonomics
+        - UI
+        - Verification
+        - Performance
+        - Documentation
+        - CI / GitHub integration
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Existing tools, plugins or workarounds.
+    validations:
+      required: false
+  - type: textarea
+    id: accuracy
+    attributes:
+      label: Accuracy and verification impact
+      description: For detection changes — expected false positives/negatives and how they were measured. For formats — how redaction can be verified.
+    validations:
+      required: false
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Contribution
+      options:
+        - label: I am willing to open a pull request for this.
+          required: false

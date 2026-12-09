@@ -1,0 +1,156 @@
+{
+  "generated_at": "2026-11-18T06:43:46+00:00",
+  "tool": "MaskMyDocs",
+  "tool_version": "0.9.0",
+  "environment": {
+    "python": "3.13.12",
+    "implementation": "CPython",
+    "platform": "Windows-11-10.0.26340-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "pymupdf": "2.1",
+    "cpu_count": 32,
+    "ocr_enabled": false
+  },
+  "method": "One warm-up run, then N timed runs per operation on synthetic documents generated in a temporary directory. Scan and redact are measured separately; redact includes verification of the export.",
+  "cases": [
+    {
+      "case": "pdf_1_page",
+      "format": "pdf",
+      "pages": 1,
+      "bytes": 3433,
+      "entities_detected": 11,
+      "entities_redacted": 11,
+      "verification_status": "passed",
+      "scan": {
+        "runs": 3,
+        "median_seconds": 0.0297,
+        "min_seconds": 0.0293,
+        "max_seconds": 0.0312
+      },
+      "redact": {
+        "runs": 3,
+        "median_seconds": 0.1269,
+        "min_seconds": 0.1269,
+        "max_seconds": 0.1313
+      },
+      "redact_per_unit_seconds": 0.1269,
+      "units_per_second": 7.9
+    },
+    {
+      "case": "pdf_10_pages",
+      "format": "pdf",
+      "pages": 10,
+      "bytes": 28387,
+      "entities_detected": 110,
+      "entities_redacted": 110,
+      "verification_status": "passed",
+      "scan": {
+        "runs": 3,
+        "median_seconds": 0.1072,
+        "min_seconds": 0.1063,
+        "max_seconds": 0.1123
+      },
+      "redact": {
+        "runs": 3,
+        "median_seconds": 0.693,
+        "min_seconds": 0.6844,
+        "max_seconds": 0.697
+      },
+      "redact_per_unit_seconds": 0.0693,
+      "units_per_second": 14.4
+    },
+    {
+      "case": "txt_40_blocks",
+      "format": "txt",
+      "blocks": 40,
+      "bytes": 21789,
+      "entities_detected": 480,
+      "entities_redacted": 480,
+      "verification_status": "passed",
+      "scan": {
+        "runs": 3,
+        "median_seconds": 0.2303,
+        "min_seconds": 0.2293,
+        "max_seconds": 0.244
+      },
+      "redact": {
+        "runs": 3,
+        "median_seconds": 1.8661,
+        "min_seconds": 1.8422,
+        "max_seconds": 1.9146
+      },
+      "redact_per_unit_seconds": 0.04665,
+      "units_per_second": 21.4
+    },
+    {
+      "case": "csv_4_rows",
+      "format": "csv",
+      "rows": 4,
+      "bytes": 260,
+      "entities_detected": 10,
+      "entities_redacted": 10,
+      "verification_status": "passed",
+      "scan": {
+        "runs": 3,
+        "median_seconds": 0.0073,
+        "min_seconds": 0.0073,
+        "max_seconds": 0.0074
+      },
+      "redact": {
+        "runs": 3,
+        "median_seconds": 0.0217,
+        "min_seconds": 0.0216,
+        "max_seconds": 0.022
+      },
+      "redact_per_unit_seconds": 0.00543,
+      "units_per_second": 184.3
+    },
+    {
+      "case": "xlsx_3_rows",
+      "format": "xlsx",
+      "rows": 3,
+      "bytes": 5064,
+      "entities_detected": 7,
+      "entities_redacted": 7,
+      "verification_status": "passed",
+      "scan": {
+        "runs": 3,
+        "median_seconds": 0.0413,
+        "min_seconds": 0.0396,
+        "max_seconds": 0.0413
+      },
+      "redact": {
+        "runs": 3,
+        "median_seconds": 0.127,
+        "min_seconds": 0.1225,
+        "max_seconds": 0.1318
+      },
+      "redact_per_unit_seconds": 0.04233,
+      "units_per_second": 23.6
+    },
+    {
+      "case": "docx_1_page",
+      "format": "docx",
+      "pages": 1,
+      "bytes": 36978,
+      "entities_detected": 7,
+      "entities_redacted": 7,
+      "verification_status": "passed",
+      "scan": {
+        "runs": 3,
+        "median_seconds": 0.0795,
+        "min_seconds": 0.0748,
+        "max_seconds": 0.0803
+      },
+      "redact": {
+        "runs": 3,
+        "median_seconds": 0.3257,
+        "min_seconds": 0.2956,
+        "max_seconds": 0.419
+      },
+      "redact_per_unit_seconds": 0.3257,
+      "units_per_second": 3.1
+    }
+  ]
+}

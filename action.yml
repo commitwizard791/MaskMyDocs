@@ -1,0 +1,120 @@
+name: "MaskMyDocs Privacy Guard"
+description: "Scan documents for sensitive information in CI and fail when the configured privacy policy is not met."
+author: "MaskMyDocs contributors"
+branding:
+  icon: "shield"
+  color: "black"
+
+inputs:
+  paths:
+    description: "Space-separated files or directories to scan. Directories are scanned non-recursively."
+    required: true
+  entities:
+    description: "Comma-separated entity names or groups (contact, identity, financial, india). Empty means all."
+    required: false
+    default: ""
+  fail-on:
+    description: "Minimum risk level that fails the job: low, medium, high, or none."
+    required: false
+    default: "high"
+  report-dir:
+    description: "Directory for JSON risk reports. Reports never contain source values."
+    required: false
+    default: "maskmydocs-reports"
+  version:
+    description: "maskmydocs package specifier to install."
+    required: false
+    default: "maskmydocs"
+
+outputs:
+  findings:
+    description: "Number of documents that met or exceeded the failure threshold."
+    value: ${{ steps.scan.outputs.findings }}
+  report-dir:
+    description: "Directory containing the generated JSON reports."
+    value: ${{ inputs.report-dir }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+
+    - name: Install MaskMyDocs
+      shell: bash
+      run: python -m pip install --upgrade pip "${{ inputs.version }}"
+
+    - name: Scan documents
+      id: scan
+      shell: bash
+      env:
+        INPUT_PATHS: ${{ inputs.paths }}
+        INPUT_ENTITIES: ${{ inputs.entities }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        REPORT_DIR: ${{ inputs.report-dir }}
+      run: |
+        set -euo pipefail
+        mkdir -p "$REPORT_DIR"
+        findings=0
+        scanned=0
+        failed=0
+
+        files=()
+        for entry in $INPUT_PATHS; do
+          if [ -d "$entry" ]; then
+            while IFS= read -r -d '' file; do
+              files+=("$file")
+            done < <(find "$entry" -maxdepth 1 -type f -print0)
+          elif [ -f "$entry" ]; then
+            files+=("$entry")
+          else
+            echo "::error::Path not found: $entry"
+            failed=$((failed + 1))
+          fi
+        done
+
+        if [ ${#files[@]} -eq 0 ]; then
+          echo "::warning::No documents found in '$INPUT_PATHS'."
+          echo "findings=0" >> "$GITHUB_OUTPUT"
+          exit 0
+        fi
+
+        args=()
+        if [ -n "$INPUT_ENTITIES" ]; then
+          args+=(--entities "$INPUT_ENTITIES")
+        fi
+
+        for file in "${files[@]}"; do
+          base=$(basename "$file")
+          report="$REPORT_DIR/$(echo "$base" | tr -c 'A-Za-z0-9._-' '_').risk.json"
+          scanned=$((scanned + 1))
+          status=0
+          # Exit 1 means the risk threshold was met; anything else is a real failure.
+          maskmydocs inspect "$file" ${args[@]+"${args[@]}"} --json -o "$report" \
+            --fail-on "$INPUT_FAIL_ON" || status=$?
+          if [ "$status" -eq 1 ]; then
+            findings=$((findings + 1))
+            level=$(python -c "import json,sys; print(json.load(open(sys.argv[1])).get('risk_level','unknown'))" "$report" 2>/dev/null || echo unknown)
+            echo "::error file=$file::Sensitive content detected (risk: $level). See $report"
+          elif [ "$status" -ne 0 ]; then
+            failed=$((failed + 1))
+            echo "::error file=$file::MaskMyDocs could not process this document (exit $status)."
+          fi
+        done
+
+        echo "Scanned $scanned document(s); $findings above threshold; $failed failure(s)."
+        echo "findings=$findings" >> "$GITHUB_OUTPUT"
+
+        if [ "$findings" -gt 0 ] || [ "$failed" -gt 0 ]; then
+          exit 1
+        fi
+
+    - name: Upload reports
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: maskmydocs-reports
+        path: ${{ inputs.report-dir }}
+        if-no-files-found: ignore

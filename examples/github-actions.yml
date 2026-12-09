@@ -1,0 +1,75 @@
+# Copy this into .github/workflows/ in your own repository.
+#
+# It scans documents that are about to be published and fails the job when the
+# configured risk threshold is met. Reports contain counts and risk levels only,
+# never the detected values, so they are safe to keep as build artifacts.
+
+name: Document privacy check
+
+on:
+  pull_request:
+    paths:
+      - "docs/**"
+      - "reports/**"
+      - "public/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  privacy-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Privacy Guard
+        id: guard
+        uses: maskmydocs/maskmydocs@v0
+        with:
+          paths: "docs reports public"
+          entities: "contact,identity,financial,india"
+          # low | medium | high | none. Start with "high" so the first rollout
+          # does not fail on every heuristic name match.
+          fail-on: high
+          report-dir: maskmydocs-reports
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: maskmydocs-reports
+          path: ${{ steps.guard.outputs.report-dir }}
+          if-no-files-found: ignore
+
+      - name: Summarize
+        if: always()
+        run: |
+          echo "Documents above threshold: ${{ steps.guard.outputs.findings }}" >> "$GITHUB_STEP_SUMMARY"
+
+# ---------------------------------------------------------------------------
+# Without the action (any runner, no marketplace dependency):
+#
+#   - uses: actions/setup-python@v5
+#     with:
+#       python-version: "3.12"
+#   - run: pip install maskmydocs
+#   - name: Inspect documents
+#     run: |
+#       set -euo pipefail
+#       mkdir -p reports
+#       find docs -maxdepth 1 -name '*.pdf' -print0 |
+#         while IFS= read -r -d '' file; do
+#           maskmydocs inspect "$file" --fail-on high --json \
+#             -o "reports/$(basename "$file").risk.json"
+#         done
+#
+# ---------------------------------------------------------------------------
+# Redacting a document in a release job (opt-in, writes a new file):
+#
+#   - run: |
+#       maskmydocs redact docs/handbook.pdf \
+#         -o dist/handbook.pdf --policy strict \
+#         --passport dist/handbook.passport.json --fail-on-review
+#
+# `--fail-on-review` exits 3 when manual review is required, which is the right
+# default when the output is going to be published automatically.

@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# MaskMyDocs local output
+samples/
+maskmydocs_output/
+*.passport.json
+*.redacted.*
+triage.db
+
+# Secrets and environment
+.env
+.env.*
+!.env.example
+.dev.vars
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.freebuff/
+
+# Benchmarks
+benchmarks/results/
