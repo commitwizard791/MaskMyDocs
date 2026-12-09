@@ -7,6 +7,7 @@ permanently redact** sensitive information from PDFs, images, DOCX, spreadsheets
 and text files — with a local-only default, a Python SDK, a CLI, a REST API and
 a review UI.
 
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://maskmydocs-app.streamlit.app/)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Tests](https://img.shields.io/badge/tests-90%20passing-brightgreen.svg)](#development)
@@ -15,6 +16,11 @@ a review UI.
 > **Beta software.** Detection is advisory. No automated tool can guarantee that
 > every sensitive value was found. Always review sanitized documents before
 > sharing them.
+
+**Live demo:** [maskmydocs-app.streamlit.app](https://maskmydocs-app.streamlit.app/).
+The demo runs on a remote server, so try it with the files in
+[`examples/sample_documents`](examples/sample_documents), not real documents.
+For real files, install MaskMyDocs locally so nothing leaves your machine.
 
 ---
 

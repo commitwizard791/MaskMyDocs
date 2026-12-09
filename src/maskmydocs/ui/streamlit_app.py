@@ -8,6 +8,7 @@ Run with::
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -24,6 +25,25 @@ from maskmydocs.privacy import audit  # noqa: E402
 from maskmydocs.processors.ocr import available_engines  # noqa: E402
 
 _ENTITY_OPTIONS = sorted({entity.value for entity in ENTITY_GROUPS["all"]})
+
+_HOSTED_NOTICE = (
+    "This is a public hosted demo: uploaded files are processed on a remote server, "
+    "not on your device. Do not upload real sensitive documents. For real files, "
+    'install locally with `pip install "maskmydocs[ui]"`.'
+)
+
+
+def _is_hosted() -> bool:
+    """True when the UI runs on a shared server (e.g. Streamlit Community Cloud).
+
+    Set ``MASKMYDOCS_HOSTED=1`` or ``0`` to override the automatic detection.
+    """
+    flag = os.environ.get("MASKMYDOCS_HOSTED", "").strip().lower()
+    if flag in {"1", "true", "yes"}:
+        return True
+    if flag in {"0", "false", "no"}:
+        return False
+    return os.environ.get("HOSTNAME") == "streamlit" or Path("/mount/src").is_dir()
 
 
 def _engine(ocr: bool, entities: list[str], min_confidence: str) -> MaskMyDocs:
@@ -65,8 +85,13 @@ def _scan_tab(ocr: bool, entities: list[str], min_confidence: str) -> None:
 
     scans = st.session_state.get("scans") or {}
     if not scans:
+        where = (
+            "Documents are processed on this demo server."
+            if _is_hosted()
+            else "Documents are processed locally."
+        )
         st.info(
-            "Documents are processed locally. Enable OCR in the sidebar for scanned files. "
+            f"{where} Enable OCR in the sidebar for scanned files. "
             "Always review detections before sharing."
         )
         return
@@ -199,6 +224,12 @@ def _inspector_tab(ocr: bool, entities: list[str], min_confidence: str) -> None:
 
 def _batch_tab(ocr: bool, entities: list[str], min_confidence: str) -> None:
     st.subheader("Batch processing")
+    if _is_hosted():
+        st.warning(
+            "Batch processing reads folders on the machine running the app, so it is "
+            "disabled in the hosted demo. Install MaskMyDocs locally to process folders."
+        )
+        return
     st.caption("Point at a folder on this machine. Originals are never overwritten.")
     folder = st.text_input("Folder path", placeholder=r"C:\Users\me\Documents\scans")
     style = st.selectbox("Style", [item.value for item in RedactionStyle], key="batch_style")
@@ -251,15 +282,25 @@ def _help_tab() -> None:
 - Original files are never modified.
         """
     )
-    st.caption(
-        "Local-first by design: no document ever leaves this machine unless you send it somewhere."
-    )
+    if _is_hosted():
+        st.caption(
+            "You are using the hosted demo: uploads are processed on a remote server. "
+            "Run MaskMyDocs locally to keep documents on your own machine."
+        )
+    else:
+        st.caption(
+            "Local-first by design: no document ever leaves this machine unless you send it "
+            "somewhere."
+        )
 
 
 def main() -> None:
     st.set_page_config(page_title="MaskMyDocs", page_icon="🛡️", layout="wide")
     st.title("🛡️ MaskMyDocs")
     st.caption("Your Documents. Your Privacy. Your Control.")
+    hosted = _is_hosted()
+    if hosted:
+        st.warning(_HOSTED_NOTICE, icon="⚠️")
 
     import tempfile
 
@@ -282,7 +323,10 @@ def main() -> None:
             "Minimum confidence", ["review", "low", "medium", "high"], index=0
         )
         st.divider()
-        st.caption("Everything runs locally. Nothing is uploaded.")
+        if hosted:
+            st.caption("Hosted demo: files are processed on a remote server.")
+        else:
+            st.caption("Everything runs locally. Nothing is uploaded.")
         st.caption("MaskMyDocs is advisory: review before sharing.")
 
     tabs = st.tabs(["Scan & Review", "Risk Inspector", "Batch", "Help"])
