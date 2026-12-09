@@ -3,7 +3,7 @@ name: Release to PyPI
 # Publishes the package to PyPI when a GitHub Release is published.
 # Uses PyPI Trusted Publishing (OIDC): no API token is stored in this repo.
 # One-time setup on pypi.org: add a (pending) publisher with
-#   owner: commitwizard791, repository: -MaskMyDocs,
+#   owner: commitwizard791, repository: MaskMyDocs,
 #   workflow: release.yml, environment: pypi
 
 on:

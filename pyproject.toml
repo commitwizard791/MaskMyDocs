@@ -65,10 +65,10 @@ all = [
 maskmydocs = "maskmydocs.cli.main:app"
 
 [project.urls]
-Homepage = "https://github.com/commitwizard791/-MaskMyDocs"
+Homepage = "https://github.com/commitwizard791/MaskMyDocs"
 "Live demo" = "https://maskmydocs-app.streamlit.app/"
-Documentation = "https://github.com/commitwizard791/-MaskMyDocs/tree/main/docs"
-Issues = "https://github.com/commitwizard791/-MaskMyDocs/issues"
+Documentation = "https://github.com/commitwizard791/MaskMyDocs/tree/main/docs"
+Issues = "https://github.com/commitwizard791/MaskMyDocs/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]

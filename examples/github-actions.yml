@@ -25,7 +25,7 @@ jobs:
 
       - name: Privacy Guard
         id: guard
-        uses: commitwizard791/-MaskMyDocs@v0.9.0
+        uses: commitwizard791/MaskMyDocs@v0.9.0
         with:
           paths: "docs reports public"
           entities: "contact,identity,financial,india"
