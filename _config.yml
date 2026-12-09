@@ -1,0 +1,22 @@
+# GitHub Pages (Jekyll) settings for https://commitwizard791.github.io/MaskMyDocs/
+title: MaskMyDocs
+description: >-
+  Offline-first, open-source toolkit to detect, review and permanently redact
+  sensitive information (Aadhaar, PAN, GSTIN, UPI, email, cards and more) from
+  PDFs, images, DOCX and spreadsheets.
+url: "https://commitwizard791.github.io"
+baseurl: "/MaskMyDocs"
+
+plugins:
+  - jekyll-sitemap   # generates /MaskMyDocs/sitemap.xml
+
+# Keep non-page files out of the sitemap
+defaults:
+  - scope:
+      path: "examples/sample_documents"
+    values:
+      sitemap: false
+  - scope:
+      path: "google77ed1541056f44cc.html"
+    values:
+      sitemap: false
